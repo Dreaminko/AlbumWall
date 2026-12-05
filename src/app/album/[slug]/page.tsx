@@ -3,9 +3,9 @@ import { notFound } from "next/navigation";
 import { getAlbumBySlug } from "@/lib/albums";
 import { getAllMdxSlugs } from "@/lib/albums";
 import AlbumDetail from "@/components/AlbumDetail";
+import AlbumPageShell from "@/components/AlbumPageShell";
 import shareImages from "@/generated/share-images.json";
 import { buildAlbumShareMetadata, resolveSiteUrl } from "@/lib/share-metadata";
-import BackButton from "./back-button";
 
 interface AlbumPageProps {
   params: Promise<{ slug: string }>;
@@ -45,10 +45,8 @@ export default async function AlbumPage({ params }: AlbumPageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-white md:h-screen md:overflow-hidden">
-      {/* 返回按钮 - 仅独立页面显示 */}
-      <BackButton />
+    <AlbumPageShell slug={album.slug}>
       <AlbumDetail album={album} />
-    </main>
+    </AlbumPageShell>
   );
 }

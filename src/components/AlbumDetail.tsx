@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import { ReviewContent } from "./ReviewContent";
 import type { Album } from "@/types/album";
@@ -7,17 +8,30 @@ interface AlbumDetailProps {
 }
 
 export default function AlbumDetail({ album }: AlbumDetailProps) {
+  const metaItems = [
+    album.genre?.trim()
+      ? { key: "genre", text: album.genre.trim(), medium: true }
+      : null,
+    album.year > 0 ? { key: "year", text: String(album.year) } : null,
+    album.trackCount > 0
+      ? { key: "tracks", text: `${album.trackCount} tracks` }
+      : null,
+    album.date?.trim() ? { key: "date", text: album.date.trim() } : null,
+  ].filter((item): item is { key: string; text: string; medium?: boolean } =>
+    Boolean(item),
+  );
+
   return (
-    <div className="flex h-full flex-col md:flex-row">
+    <div className="flex min-h-screen flex-col lg:flex-row">
       {/* 封面区域 */}
-      <div className="shrink-0 md:h-full md:w-1/2">
-        <div className="relative aspect-square w-full bg-gray-100 md:h-full md:aspect-auto">
+      <div className="shrink-0 lg:sticky lg:top-0 lg:h-screen lg:w-1/2 lg:self-start">
+        <div className="relative aspect-square w-full bg-gray-100 lg:h-full lg:aspect-auto">
           {album.coverUrl ? (
             <Image
               src={album.coverUrl}
               alt={album.name}
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
               preload
               unoptimized
@@ -43,31 +57,24 @@ export default function AlbumDetail({ album }: AlbumDetailProps) {
       </div>
 
       {/* 乐评区域 */}
-      <div className="overflow-y-auto md:min-h-0 md:w-1/2">
-        <div className="px-6 py-8 md:px-10 md:py-12">
+      <div className="lg:w-1/2">
+        <div className="px-6 py-8 lg:px-10 lg:py-12">
           {/* 元数据 */}
-          <div className="mb-8">
+          <div className="mb-8 lg:pr-14">
             <h1 className="text-3xl font-bold leading-tight">{album.name}</h1>
             <p className="mt-2 text-xl text-gray-500">{album.artist}</p>
-            <div className="mt-3 flex items-center gap-3 text-sm text-gray-400">
-              {album.genre && (
-                <>
-                  <span className="text-gray-400 font-medium">
-                    {album.genre}
-                  </span>
-                  <span>·</span>
-                </>
-              )}
-              <span>{album.year}</span>
-              {album.trackCount > 0 && (
-                <>
-                  <span>·</span>
-                  <span>{album.trackCount} tracks</span>
-                </>
-              )}
-              <span>·</span>
-              <span>{album.date}</span>
-            </div>
+            {metaItems.length > 0 && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-gray-400">
+                {metaItems.map((item, index) => (
+                  <Fragment key={item.key}>
+                    {index > 0 && <span aria-hidden="true">·</span>}
+                    <span className={item.medium ? "font-medium text-gray-400" : undefined}>
+                      {item.text}
+                    </span>
+                  </Fragment>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* MDX 乐评内容 */}

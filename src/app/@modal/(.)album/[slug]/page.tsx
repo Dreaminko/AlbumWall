@@ -24,7 +24,7 @@ export default async function ModalAlbumPage({ params }: ModalAlbumPageProps) {
   }
 
   return (
-    <AlbumModal>
+    <AlbumModal slug={album.slug}>
       <AlbumDetail album={album} />
     </AlbumModal>
   );

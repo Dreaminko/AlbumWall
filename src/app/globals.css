@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 html {
+    overflow-y: auto;
     scrollbar-gutter: stable;
 }
 
@@ -63,7 +64,7 @@ body {
     margin-top: 1rem;
     margin-bottom: 1rem;
     color: #6b7280;
-    font-style: italic;
+    font-style: normal;
 }
 
 .prose ul,
@@ -71,6 +72,14 @@ body {
     padding-left: 1.5rem;
     margin-top: 0.75rem;
     margin-bottom: 0.75rem;
+}
+
+.prose ul {
+    list-style-type: disc;
+}
+
+.prose ol {
+    list-style-type: decimal;
 }
 
 .prose li {
@@ -102,6 +111,8 @@ body {
     aspect-ratio: 16 / 9;
     height: auto;
     border: 0;
+    border-radius: 0.5rem;
+    background: #f3f4f6;
     margin-top: 1rem;
     margin-bottom: 1rem;
 }

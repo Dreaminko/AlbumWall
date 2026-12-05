@@ -32,8 +32,12 @@ test("uses one absolute image for OG and Twitter, encodes slugs and retains full
   assert.doesNotMatch(result.description, /<|\*|#/);
 });
 
-test("omits absent genre and year without empty separators and rejects missing image entries", () => {
+test("omits absent genre, year and empty excerpt without fallback copy and rejects missing image entries", () => {
+  const withoutExcerpt = buildAlbumShareMetadata({ ...album, reviewContent: "<iframe src=\"https://example.com\"></iframe>" }, new URL("https://music.dreamo.ink"), image);
+  assert.equal(withoutExcerpt.description, "Pop · 1996");
   const result = buildAlbumShareMetadata({ ...album, genre: undefined, year: 0, reviewContent: "" }, new URL("https://music.dreamo.ink"), image);
-  assert.equal(result.description, "王菲 的专辑《浮躁》乐评");
+  assert.equal(result.description, undefined);
+  assert.equal(result.openGraph.description, undefined);
+  assert.equal(result.twitter.description, undefined);
   assert.throws(() => buildAlbumShareMetadata(album, new URL("https://music.dreamo.ink"), undefined), /share image|分享图/i);
 });

@@ -8,8 +8,12 @@ interface AlbumCardProps {
 
 export default function AlbumCard({ album }: AlbumCardProps) {
   return (
-    <Link href={`/album/${album.slug}`} className="block group" scroll={false}>
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100 transition-all duration-300 group-hover:scale-[1.03] group-hover:shadow-lg">
+    <Link
+      href={`/album/${album.slug}`}
+      className="block group rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0071e3]"
+      scroll={false}
+    >
+      <div className="relative aspect-square overflow-hidden rounded-lg bg-gray-100 transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] group-hover:shadow-lg motion-reduce:transition-none motion-reduce:group-hover:scale-100">
         {album.coverUrl ? (
           <Image
             src={album.coverUrl}

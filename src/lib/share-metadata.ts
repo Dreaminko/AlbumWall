@@ -31,7 +31,7 @@ export function buildAlbumShareMetadata(album: Album, siteUrl: URL, image: Share
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 140);
-  const description = [album.genre?.trim(), album.year > 0 && album.year, excerpt || `${album.artist} 的专辑《${album.name}》乐评`].filter(Boolean).join(" · ");
+  const description = [album.genre?.trim(), album.year > 0 && album.year, excerpt].filter(Boolean).join(" · ") || undefined;
   const url = new URL(`/album/${encodeURIComponent(album.slug)}`, siteUrl).href;
   const imageUrl = new URL(image.path, siteUrl).href;
   return {
